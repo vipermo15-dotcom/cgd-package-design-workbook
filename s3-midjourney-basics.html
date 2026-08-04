@@ -1,0 +1,407 @@
+<title>3차시. 미드저니 기초 — 무드보드 만들기</title>
+<style>
+:root {
+  --paper: #f6f0ea;
+  --paper-raised: #fffbf6;
+  --ink: #211a16;
+  --ink-soft: #5e5148;
+  --ink-faint: #93816f;
+  --rule: #ddccbf;
+  --accent: #b5502e;
+  --accent-soft: #b5502e1a;
+  --accent-2: #3d4a7a;
+  --accent-2-soft: #3d4a7a1a;
+  --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+  --sans: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+  --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+  --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+    --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+    --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+  }
+}
+@page {
+  size: A4;
+  margin: 22mm 16mm 20mm;
+}
+@media print {
+  :root {
+    --paper: #f6f0ea !important; --paper-raised: #fffbf6 !important; --ink: #211a16 !important;
+    --ink-soft: #5e5148 !important; --ink-faint: #93816f !important; --rule: #ddccbf !important;
+    --accent: #b5502e !important; --accent-soft: #b5502e1a !important;
+    --accent-2: #3d4a7a !important; --accent-2-soft: #3d4a7a1a !important;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.68; }
+.page { max-width: 780px; margin: 0 auto; padding: 4.5em 2em 6em; }
+.doc-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-bottom: .8em; margin-bottom: .4em;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--ink-faint);
+  text-transform: uppercase;
+}
+.doc-head .accent { color: var(--accent); }
+h1 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 800; letter-spacing: -0.01em; margin: .5em 0 .1em; text-wrap: balance; }
+.subtitle { color: var(--ink-soft); font-size: 15px; margin: 0 0 2.4em; }
+h2 {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.005em;
+  margin: 2.2em 0 .5em; padding-top: 1.3em; border-top: 1px solid var(--rule);
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 { font-size: 16.5px; font-weight: 700; margin: 1.5em 0 .4em; color: var(--ink); }
+p { margin: .6em 0; }
+strong { font-weight: 700; }
+hr { border: none; border-top: 1px solid var(--rule); margin: 2.2em 0; }
+a { color: var(--accent); }
+pre.prompt {
+  font-family: var(--mono); font-size: 13.5px; background: var(--ink); color: var(--paper);
+  padding: 1em 1.2em; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+  margin: .8em 0; border-left: 3px solid var(--accent); overflow-x: auto;
+}
+pre.prompt code { background: none; color: inherit; padding: 0; font-size: inherit; font-family: inherit; }
+:not(pre) > code {
+  font-family: var(--mono); background: var(--accent-soft); color: var(--accent);
+  padding: .1em .35em; font-size: .88em; border-radius: 2px;
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 1em 0; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: .55em .8em .55em 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+td.chk { color: var(--accent); font-size: 16px; text-align: center; width: 3em; }
+ol.steps { counter-reset: step; list-style: none; margin: .8em 0; padding: 0; }
+ol.steps li {
+  counter-increment: step; display: grid; grid-template-columns: 1.8em 1fr; gap: .6em;
+  padding: .5em 0; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 15px;
+}
+ol.steps li::before {
+  content: counter(step, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: 13px;
+}
+ol.steps li:last-child { border-bottom: none; }
+ul.checklist { list-style: none; margin: .8em 0; padding: 0; }
+ul.checklist li {
+  padding: .5em 0; border-bottom: 1px solid var(--rule);
+  display: flex; gap: .7em; font-size: 15px; align-items: baseline;
+}
+ul.checklist li::before { content: "☐"; color: var(--accent); flex-shrink: 0; }
+ul.checklist li:last-child { border-bottom: none; }
+ul:not(.checklist) { padding-left: 1.3em; margin: .8em 0; }
+ul:not(.checklist) li { margin: .35em 0; font-size: 15px; }
+ul:not(.checklist) li::marker { color: var(--accent); }
+blockquote {
+  margin: 1em 0; padding: .85em 1.1em; background: var(--accent-soft); border-left: 3px solid var(--accent);
+  font-size: 14.5px; color: var(--ink-soft);
+}
+blockquote p { margin: 0; }
+.roadmap-hint { font-family: var(--mono); font-size: 11px; color: var(--accent-2); }
+.footer-note {
+  margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); text-align: center;
+}
+@media print { .page { padding: 1.5em 0 3em; } }
+</style>
+<div class="page">
+  <div class="doc-head"><span class="accent">PROOF · WORKBOOK</span><span>PACKAGE DESIGN PORTFOLIO WORKBOOK · 3차시</span></div>
+  <h1>3차시. 미드저니 기초 — 무드보드 만들기</h1>
+  <p class="subtitle">서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북<br>난이도: <strong>초급</strong> · 사용 도구: <strong>Midjourney</strong> (기준 버전 v8.1) · 준비물: Discord 또는 midjourney.com 계정</p>
+<h2>전체 지도에서 지금 위치</h2>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>난이도</th>
+<th>제목</th>
+<th>오늘 만드는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1~2</td>
+<td>초급</td>
+<td>오리엔테이션, AI 기획</td>
+<td>완료</td>
+</tr>
+<tr>
+<td><strong>3 (오늘)</strong></td>
+<td>초급</td>
+<td>미드저니 기초 — 무드보드 만들기</td>
+<td>무드보드 6장</td>
+</tr>
+<tr>
+<td>4</td>
+<td>중급</td>
+<td>미드저니 심화 — 패키지 비주얼 에셋</td>
+<td>다음 차시</td>
+</tr>
+<tr>
+<td>5~10</td>
+<td>중급~고급</td>
+<td>인쇄·자동화·확장·완성</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>오늘의 목표 산출물</h2>
+<ul class="checklist">
+<li><span>프롬프트 문법 이해 및 직접 작성 1개</span></li>
+<li><span>컬러·소재 무드보드 3장</span></li>
+<li><span>타이포·레이아웃 무드보드 3장</span></li>
+<li><span>무드보드 중 최종 3~4장 선정 및 선정 이유</span></li>
+</ul>
+<hr />
+<h2>핵심 기능 상세 설명 — 미드저니를 "무드보드 생성기"로 쓰는 법</h2>
+<p>패키지디자인 실무에서 미드저니는 최종 결과물을 만드는 도구가 아니라 <strong>탐색 도구</strong>입니다. 컨셉 회의 전 "이런 느낌이면 어떨까?"를 빠르게 시각화해 팀과 공유하는 용도로 가장 많이 쓰입니다.</p>
+<p><strong>프롬프트 문법</strong>: 주제 + 스타일 + 디테일 + 파라미터 (파라미터는 항상 맨 끝)</p>
+<pre class="prompt"><code>[무엇을 그릴지] [스타일 형용사 2~3개] [재질/색감/구도] --ar [비율] --v 8.1
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>무드보드 종류</th>
+<th>언제 쓰나</th>
+<th>프롬프트 핵심 재료</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>컬러·소재 무드보드</td>
+<td>팔레트·질감 방향을 정할 때</td>
+<td>색상 형용사, 재질 명사(kraft paper, matte glass 등)</td>
+</tr>
+<tr>
+<td>타이포·레이아웃 무드보드</td>
+<td>라벨 배치·타이포 톤을 정할 때</td>
+<td>typography space, layout, grid</td>
+</tr>
+<tr>
+<td>라이프스타일 무드보드</td>
+<td>실제 사용 맥락을 보여줄 때</td>
+<td>사용 환경(bathroom shelf, kitchen counter 등)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>직접 써보기 — Warm-up</strong></p>
+<pre class="prompt"><code>______________________________________________
+______________________________________________ --ar ____ --v 8.1
+</code></pre>
+<p>체크: 파라미터가 문장 중간에 끼어 있지 않은지, 2차시 컨셉의 키워드가 들어갔는지 확인하세요.</p>
+<h3>실무 사례 — 좋은 프롬프트 vs 아쉬운 프롬프트</h3>
+<p>같은 목표라도 프롬프트 구성에 따라 결과 품질이 크게 달라집니다. 두 예시를 비교해보세요.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>아쉬운 프롬프트</th>
+<th>좋은 프롬프트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>예시</td>
+<td><code>pretty skincare box --v 8.1</code></td>
+<td><code>minimalist skincare box packaging, soft sage green tone, recycled kraft texture, studio lighting, print ready --ar 4:3 --v 8.1</code></td>
+</tr>
+<tr>
+<td>문제점</td>
+<td>형용사가 모호(pretty)하고 재질·용도 정보 없음</td>
+<td>색·재질·용도가 구체적이라 결과 예측 가능</td>
+</tr>
+<tr>
+<td>결과</td>
+<td>매번 완전히 다른 톤으로 생성됨</td>
+<td>반복 생성해도 일관된 방향 유지</td>
+</tr>
+</tbody>
+</table>
+<p><strong>공통 실수 체크</strong>
+- [ ] "pretty", "nice", "cool" 같은 모호한 형용사만 쓰지 않았는가
+- [ ] 재질·색상·용도 중 최소 2개 이상을 구체적으로 명시했는가
+- [ ] 같은 프롬프트를 2~3회 반복 생성해도 방향이 크게 안 흔들리는가 (흔들린다면 키워드를 더 구체화)</p>
+<hr />
+<h2>실습 1. 컬러·소재 무드보드 3장</h2>
+<p><strong>목표</strong>: 2차시에서 확정한 컨셉의 컬러·재질 방향을 시각적으로 탐색</p>
+<p><strong>참고 프롬프트</strong></p>
+<pre class="prompt"><code>color and material moodboard for eco-friendly skincare packaging,
+soft matte pastel tones, kraft paper and frosted glass textures,
+minimalist studio arrangement --ar 4:3 --v 8.1
+</code></pre>
+<p><strong>나의 프롬프트로 바꿔보기</strong></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>참고 값</th>
+<th>나의 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제품군</td>
+<td>skincare packaging</td>
+<td></td>
+</tr>
+<tr>
+<td>컬러 톤</td>
+<td>soft matte pastel tones</td>
+<td></td>
+</tr>
+<tr>
+<td>소재 키워드</td>
+<td>kraft paper, frosted glass</td>
+<td></td>
+</tr>
+<tr>
+<td>배치 방식</td>
+<td>minimalist studio arrangement</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre class="prompt"><code>완성 프롬프트:
+______________________________________________
+______________________________________________ --ar 4:3 --v 8.1
+</code></pre>
+<ul class="checklist">
+<li><span>결과 4장 중 3장 선정 완료</span></li>
+<li><span>2차시 트렌드 반영 요소(생분해성/리필형 등)가 소재 키워드에 들어갔는가</span></li>
+</ul>
+<hr />
+<h2>실습 2. 타이포·레이아웃 무드보드 3장</h2>
+<p><strong>목표</strong>: 라벨에 들어갈 타이포·레이아웃 방향 탐색 (실제 문구가 아니라 여백·구도 참고용)</p>
+<p><strong>참고 프롬프트</strong></p>
+<pre class="prompt"><code>minimalist product label layout moodboard, clean typography space,
+grid-based composition, generous white space, print ready --ar 3:4 --v 8.1
+</code></pre>
+<p><strong>나의 프롬프트로 바꿔보기</strong></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>참고 값</th>
+<th>나의 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>레이아웃 톤</td>
+<td>minimalist / bold / organic 중 택1</td>
+<td></td>
+</tr>
+<tr>
+<td>여백 지시어</td>
+<td>clean typography space</td>
+<td></td>
+</tr>
+<tr>
+<td>구도</td>
+<td>grid-based composition</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre class="prompt"><code>완성 프롬프트:
+______________________________________________
+______________________________________________ --ar 3:4 --v 8.1
+</code></pre>
+<ul class="checklist">
+<li><span>텍스트는 미드저니가 아니라 5차시 포토샵에서 얹을 계획을 이해했는가 (미드저니는 실제 글자를 정확히 렌더링하지 못하는 경우가 많습니다)</span></li>
+</ul>
+<hr />
+<h2>실습 3. 최종 무드보드 3~4장 선정</h2>
+<p>실습 1~2 결과 중 마음에 드는 3~4장을 골라 Upscale(U1~U4)합니다.</p>
+<table>
+<thead>
+<tr>
+<th>순번</th>
+<th>선정 이미지(파일명/설명)</th>
+<th>선정 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4(선택)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul class="checklist">
+<li><span>선정 이유가 "예뻐서"가 아니라 2차시 컨셉·타겟 고객과 연결되는가</span></li>
+<li><span>파일명 규칙 <code>이름_무드보드번호.png</code>로 저장했는가</span></li>
+</ul>
+<hr />
+<h2>AI 프롬프트 로그 업데이트</h2>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>도구</th>
+<th>사용 목적</th>
+<th>프롬프트 요약</th>
+<th>사람이 한 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3차시</td>
+<td>Midjourney</td>
+<td>컬러·소재 무드보드</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3차시</td>
+<td>Midjourney</td>
+<td>타이포·레이아웃 무드보드</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>자주 하는 실수</h2>
+<ul>
+<li><strong>파라미터를 문장 중간에 쓴다</strong>: <code>--ar 4:3</code> 같은 파라미터는 항상 프롬프트 맨 끝에 옵니다.</li>
+<li><strong>재질을 명시하지 않는다</strong>: 재질을 안 넣으면 결과가 밋밋한 플라스틱 느낌으로 뭉뚱그려집니다. 반드시 구체적 재질 명사를 넣으세요.</li>
+<li><strong>무드보드에서 완성도를 기대한다</strong>: 오늘은 "방향 탐색"이 목표입니다. 완성된 패키지 형태는 4차시에서 다룹니다.</li>
+</ul>
+<hr />
+<h2>막혔을 때 자주 하는 질문</h2>
+<p><strong>Q. 결과가 컨셉과 너무 다르게 나와요.</strong>
+A. 프롬프트 앞쪽 순서를 바꿔보세요. 미드저니는 앞에 쓴 단어에 더 큰 비중을 둡니다. 핵심 키워드를 문장 맨 앞으로 옮겨보세요.</p>
+<p><strong>Q. 미드저니 계정이 없어요.</strong>
+A. midjourney.com에서 계정을 만들고 구독 플랜에 가입하면 바로 시작할 수 있습니다. 학과 실습실에 공용 계정이 있는지 먼저 확인하세요.</p>
+<hr />
+<h2>3차시 제출 체크리스트</h2>
+<ul class="checklist">
+<li><span>완성 프롬프트 2개(컬러·소재, 타이포·레이아웃)</span></li>
+<li><span>최종 선정 무드보드 3~4장 (Upscale 완료본)</span></li>
+<li><span>파일명 규칙 준수 저장</span></li>
+<li><span>AI 프롬프트 로그 시트 3차시 분량 기록</span></li>
+</ul>
+<hr />
+<p><strong>다음: 4차시. 미드저니 심화 — 패키지 비주얼 에셋</strong> — 오늘의 무드보드를 참고 이미지로 활용해 실제 패키지 형태(튜브/파우치/박스 등) 비주얼을 만듭니다.</p>
+<hr />
+<p><em>서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북 3차시</em></p>
+</div>

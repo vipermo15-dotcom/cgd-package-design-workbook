@@ -1,0 +1,314 @@
+<title>부록. 도구별 실무 스킬 가이드</title>
+<style>
+:root {
+  --paper: #f6f0ea;
+  --paper-raised: #fffbf6;
+  --ink: #211a16;
+  --ink-soft: #5e5148;
+  --ink-faint: #93816f;
+  --rule: #ddccbf;
+  --accent: #b5502e;
+  --accent-soft: #b5502e1a;
+  --accent-2: #3d4a7a;
+  --accent-2-soft: #3d4a7a1a;
+  --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+  --sans: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+  --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+  --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+    --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+    --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+  }
+}
+@page {
+  size: A4;
+  margin: 22mm 16mm 20mm;
+}
+@media print {
+  :root {
+    --paper: #f6f0ea !important; --paper-raised: #fffbf6 !important; --ink: #211a16 !important;
+    --ink-soft: #5e5148 !important; --ink-faint: #93816f !important; --rule: #ddccbf !important;
+    --accent: #b5502e !important; --accent-soft: #b5502e1a !important;
+    --accent-2: #3d4a7a !important; --accent-2-soft: #3d4a7a1a !important;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.68; }
+.page { max-width: 780px; margin: 0 auto; padding: 4.5em 2em 6em; }
+.doc-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-bottom: .8em; margin-bottom: .4em;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--ink-faint);
+  text-transform: uppercase;
+}
+.doc-head .accent { color: var(--accent); }
+h1 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 800; letter-spacing: -0.01em; margin: .5em 0 .1em; text-wrap: balance; }
+.subtitle { color: var(--ink-soft); font-size: 15px; margin: 0 0 2.4em; }
+h2 {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.005em;
+  margin: 2.2em 0 .5em; padding-top: 1.3em; border-top: 1px solid var(--rule);
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 { font-size: 16.5px; font-weight: 700; margin: 1.5em 0 .4em; color: var(--ink); }
+p { margin: .6em 0; }
+strong { font-weight: 700; }
+hr { border: none; border-top: 1px solid var(--rule); margin: 2.2em 0; }
+a { color: var(--accent); }
+pre.prompt {
+  font-family: var(--mono); font-size: 13.5px; background: var(--ink); color: var(--paper);
+  padding: 1em 1.2em; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+  margin: .8em 0; border-left: 3px solid var(--accent); overflow-x: auto;
+}
+pre.prompt code { background: none; color: inherit; padding: 0; font-size: inherit; font-family: inherit; }
+:not(pre) > code {
+  font-family: var(--mono); background: var(--accent-soft); color: var(--accent);
+  padding: .1em .35em; font-size: .88em; border-radius: 2px;
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 1em 0; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: .55em .8em .55em 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+td.chk { color: var(--accent); font-size: 16px; text-align: center; width: 3em; }
+ol.steps { counter-reset: step; list-style: none; margin: .8em 0; padding: 0; }
+ol.steps li {
+  counter-increment: step; display: grid; grid-template-columns: 1.8em 1fr; gap: .6em;
+  padding: .5em 0; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 15px;
+}
+ol.steps li::before {
+  content: counter(step, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: 13px;
+}
+ol.steps li:last-child { border-bottom: none; }
+ul.checklist { list-style: none; margin: .8em 0; padding: 0; }
+ul.checklist li {
+  padding: .5em 0; border-bottom: 1px solid var(--rule);
+  display: flex; gap: .7em; font-size: 15px; align-items: baseline;
+}
+ul.checklist li::before { content: "☐"; color: var(--accent); flex-shrink: 0; }
+ul.checklist li:last-child { border-bottom: none; }
+ul:not(.checklist) { padding-left: 1.3em; margin: .8em 0; }
+ul:not(.checklist) li { margin: .35em 0; font-size: 15px; }
+ul:not(.checklist) li::marker { color: var(--accent); }
+blockquote {
+  margin: 1em 0; padding: .85em 1.1em; background: var(--accent-soft); border-left: 3px solid var(--accent);
+  font-size: 14.5px; color: var(--ink-soft);
+}
+blockquote p { margin: 0; }
+.roadmap-hint { font-family: var(--mono); font-size: 11px; color: var(--accent-2); }
+.footer-note {
+  margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); text-align: center;
+}
+@media print { .page { padding: 1.5em 0 3em; } }
+</style>
+<div class="page">
+  <div class="doc-head"><span class="accent">PROOF · WORKBOOK</span><span>PACKAGE DESIGN PORTFOLIO WORKBOOK · 부록</span></div>
+  <h1>부록. 도구별 실무 스킬 가이드</h1>
+  <p class="subtitle">서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북 부록<br>1~10차시에서 다룬 8개 도구의 실무 기능을 한 문서에 모아 정리했습니다. 워크북 진행 중이나 수료 후 복습용으로 활용하세요.</p>
+<h2>이 부록 사용법</h2>
+<p>이 워크북은 8개 도구(ChatGPT·Gemini·Claude·Midjourney·Photoshop·Firecrawl·Google Pomelli)를 각기 다른 역할로 씁니다. 실무에서 중요한 것은 "이 도구 하나로 다 할 수 있는가"가 아니라 <strong>"어느 단계에 어느 도구를 쓸지 아는 감각"</strong>입니다. 아래 표로 전체 그림을 먼저 확인하세요.</p>
+<table>
+<thead>
+<tr>
+<th>도구</th>
+<th>이 워크북에서의 역할</th>
+<th>등장 차시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT</td>
+<td>기획·리서치·카피 초안</td>
+<td>2차시</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>기획·리서치·카피 초안(ChatGPT와 병행)</td>
+<td>2차시</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td>문서화·정리 + 에이전트 스킬 자동화</td>
+<td>6차시</td>
+</tr>
+<tr>
+<td>Midjourney</td>
+<td>무드보드·패키지 비주얼·라벨 소스 생성</td>
+<td>3~4차시</td>
+</tr>
+<tr>
+<td>Photoshop</td>
+<td>전개도 배치, 목업 합성, 인쇄 마감</td>
+<td>5차시</td>
+</tr>
+<tr>
+<td>Firecrawl</td>
+<td>웹사이트·채용공고 구조화 리서치 자동화</td>
+<td>7차시</td>
+</tr>
+<tr>
+<td>Google Pomelli</td>
+<td>브랜드 DNA 기반 SNS·상세페이지 확장</td>
+<td>8차시</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. ChatGPT / Gemini — 기획 파트너</h2>
+<p><strong>핵심 기능</strong>
+- 브랜드 톤·타겟 고객 분석을 표 형식으로 즉시 정리
+- 컨셉 방향을 여러 개(3방향 이상) 동시에 제안받아 비교
+- 카피·자기소개·자소서 초안 생성</p>
+<p><strong>실무 스킬 포인트</strong>
+- <strong>복수안 요청 습관</strong>: "1개만 제안해줘"보다 "3가지 방향으로 제안해줘"가 실무에 가깝습니다 — 실제 시안 작업도 항상 복수안으로 시작합니다.
+- <strong>표 형식 지정</strong>: 결과를 표로 요청하면 이후 다른 문서(보고서·랜딩페이지)에 옮기기 쉽습니다.
+- <strong>AI 답변 검증 습관</strong>: 특정 브랜드의 비공개 정보는 AI가 틀리기 쉽습니다. 실제 홈페이지·SNS로 최종 확인하는 습관을 들이세요.</p>
+<p><strong>자주 하는 실수</strong>: AI 초안을 그대로 최종본으로 제출 — 반드시 본인 언어로 다듬는 과정이 필요합니다.</p>
+<hr />
+<h2>2. Claude — 문서화 &amp; 에이전트 스킬</h2>
+<p><strong>핵심 기능</strong>
+- 긴 리서치·여러 실습 결과를 논리적 구조로 정리
+- <strong>에이전트 스킬(Agent Skills)</strong>: 반복 작업 절차(SKILL.md)를 등록해 매번 새로 설명하지 않고 자동 재사용
+- <strong>프로젝트(Projects)</strong>: 스킬 기능이 없는 플랜에서도 프로젝트 지침으로 유사한 효과</p>
+<p><strong>실무 스킬 포인트</strong>
+- 스킬 활성화 경로: <code>설정 → Feature Previews → 코드 실행 켜기</code> → <code>설정 → Customize → Skills → 스킬 만들기</code>
+- <code>skill-creator</code>(Anthropic 제공 메타 스킬)를 쓰면 대화만으로 SKILL.md가 자동 생성됩니다.
+- 스킬은 "여러 번 반복되는 작업"에서 진가를 발휘합니다 — 한 번 쓰고 끝나는 작업에는 프로젝트 지침으로 충분합니다.</p>
+<p><strong>패키지디자인 실무에서 스킬로 만들기 좋은 작업</strong>: 경쟁사 리서치 정리 포맷, 디자인 보고서 템플릿, 채용포털 키워드 체크 기준.</p>
+<p><strong>자주 하는 실수</strong>: 입력·출력 형식을 구체적으로 지정하지 않아 매번 다른 형식의 결과를 받는 것.</p>
+<hr />
+<h2>3. Midjourney — 비주얼 에셋 생성</h2>
+<p><strong>핵심 기능 (기준 버전 v8.1)</strong>
+- 프롬프트 문법: <strong>주제 + 스타일 + 디테일 + 파라미터</strong>(파라미터는 항상 맨 끝)
+- <code>--sref [URL] --sw [1~1000]</code>: 스타일 참조 — 여러 산출물의 톤 통일
+- <code>--oref [URL] --ow [1~1000]</code>: 오브젝트(형태) 참조 — 형태 유지하며 디테일만 변경
+- <code>--raw</code>: 과장된 채도·대비를 줄여 사실적인 톤
+- <code>--ar [비율]</code>: 용도별 화면비 지정(포트폴리오 표지 3:4, SNS 1:1, 인쇄 목업 4:3 등)</p>
+<p><strong>실무 스킬 포인트</strong>
+- 무드보드(3차시) → 형태별 비주얼(4차시) → 라벨 소스로 이어지는 흐름에서, <code>--sref</code>로 전 과정의 톤을 통일하는 것이 핵심 스킬입니다.
+- 텍스트(글자)는 미드저니가 아니라 항상 Photoshop에서 얹습니다 — 미드저니는 실제 문구를 정확히 렌더링하지 못하는 경우가 많습니다.
+- 재질 키워드(kraft paper, frosted glass, matte finish 등)를 명시하지 않으면 결과가 플라스틱 느낌으로 뭉뚱그려집니다.</p>
+<p><strong>자주 하는 실수</strong>: 파라미터를 문장 중간에 배치 — 항상 맨 끝에 위치해야 합니다.</p>
+<hr />
+<h2>4. Photoshop — 인쇄 실무 마감</h2>
+<p><strong>핵심 기능</strong>
+- 전개도(다이라인, Die-line) 위에 그래픽 배치
+- 스마트오브젝트(Smart Object)로 3D 목업에 자연스럽게 합성
+- CMYK 색공간 변환(화면용 RGB → 인쇄용 CMYK)
+- 도련(Bleed) 설정 — 재단선 바깥 3mm 여백 확보</p>
+<p><strong>실무 스킬 포인트</strong>
+- <strong>다이라인 이해가 핵심</strong>: 패키지 형태(튜브/파우치/박스/유리병)마다 전개도 모양이 다릅니다. "[형태명] dieline template"로 검색해 실제 산업 표준 도면을 참고하세요.
+- <strong>스마트오브젝트 워크플로우</strong>: 목업 PSD의 스마트오브젝트 레이어를 더블클릭 → 그래픽 붙여넣기 → 저장 → 자동 워핑. 이 흐름을 익히면 어떤 목업 PSD를 만나도 응용할 수 있습니다.
+- <strong>CMYK 변환 시점</strong>: 최종 인쇄용 파일에서만 변환하고, 작업 중간 단계는 RGB로 유지하는 것이 일반적입니다(수정이 자유로움).</p>
+<p><strong>자주 하는 실수</strong>: 도련 없이 배경을 재단선에 딱 맞춰 재단 오차로 흰 테두리가 남는 경우.</p>
+<hr />
+<h2>5. Firecrawl — 웹 리서치 자동화</h2>
+<p><strong>핵심 기능</strong>
+- <strong>Scrape</strong>: URL 1개를 깔끔한 텍스트(markdown)로 변환
+- <strong>Crawl</strong>: 사이트 전체를 자동 순회하며 수집
+- <strong>Extract</strong>: 자연어 프롬프트로 원하는 정보만 구조화 추출("가격과 소재만 뽑아줘")
+- 경쟁사 모니터링: 페이지 변경 사항을 정기적으로 추적</p>
+<p><strong>실무 스킬 포인트</strong>
+- 코딩 지식 없이 firecrawl.dev 웹 플레이그라운드에서 URL만 입력해도 사용 가능합니다.
+- Extract 프롬프트는 구체적일수록 정리가 쉽습니다 — "전체 요약"보다 "컬러·소재·핵심 메시지 3가지"처럼 항목 수를 제한하세요.
+- 6차시에서 만든 Claude 스킬과 연결하면, 수집한 원자료를 곧바로 정형화된 리포트로 변환할 수 있습니다.</p>
+<p><strong>자주 하는 실수</strong>: 수집한 원문을 그대로 포트폴리오에 붙여넣는 것(저작권 문제) — 반드시 본인 언어로 재구성해야 합니다.</p>
+<hr />
+<h2>6. Google Pomelli — 브랜드 확장</h2>
+<p><strong>핵심 기능</strong>
+- <strong>Business DNA</strong>: 웹사이트 URL을 스캔해 톤앤보이스·컬러·이미지 스타일·폰트·핵심 메시지를 하나의 프로필로 추출
+- Business DNA 기반 캠페인 아이디어 제안
+- SNS 소재, 제품 사진, 웹사이트, 브랜드북, 애니메이션 등 산출물 생성</p>
+<p><strong>실무 스킬 포인트</strong>
+- 2025년 10월 Google Labs·DeepMind가 공개했으며, 2026년 3월 기준 170여개국에서 무료 베타로 제공됩니다.
+- 이미 어느 정도 완성된 웹사이트(랜딩페이지)가 있어야 정확한 Business DNA가 나옵니다 — 컨셉·비주얼·인쇄 데이터가 갖춰진 뒤(8~9차시)에 활용하는 것이 효과적입니다.
+- 여러 채널(SNS·상세페이지·브랜드북)에 걸쳐 톤을 통일하고 싶을 때 가장 강력합니다.</p>
+<p><strong>자주 하는 실수</strong>: 생성 결과를 검증 없이 최종본으로 사용 — 반드시 본인 컨셉과 일치하는지 확인 후 보정해야 합니다.</p>
+<hr />
+<h2>도구 조합 실무 시나리오</h2>
+<p>실무에서는 도구를 순서대로만 쓰지 않고, 필요에 따라 오가며 씁니다. 아래는 자주 쓰이는 조합 예시입니다.</p>
+<table>
+<thead>
+<tr>
+<th>시나리오</th>
+<th>도구 조합</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>신제품 패키지 컨셉 회의 준비</td>
+<td>ChatGPT(컨셉 3방향) → Midjourney(무드보드) → Claude(회의 자료 정리)</td>
+</tr>
+<tr>
+<td>경쟁사 리뉴얼 대응</td>
+<td>Firecrawl(경쟁사 변경사항 추적) → Claude 스킬(자동 정리) → ChatGPT(차별화 전략)</td>
+</tr>
+<tr>
+<td>브랜드 확장(패키지→SNS→상세페이지)</td>
+<td>Photoshop(패키지 완성) → Pomelli(Business DNA로 톤 확장)</td>
+</tr>
+<tr>
+<td>지원 기업 맞춤 포트폴리오</td>
+<td>Firecrawl(기업 정보 수집) → Photoshop(CI/BI 컬러 반영) → Claude(자소서 키워드 매핑)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>도구별 무료/유료 플랜 요약</h2>
+<p>교육생 예산 상황에 맞춰 참고하세요. 정확한 가격·한도는 변동이 잦으므로 사용 직전 공식 페이지에서 재확인이 원칙입니다.</p>
+<table>
+<thead>
+<tr>
+<th>도구</th>
+<th>무료 플랜 가능 여부</th>
+<th>참고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatGPT</td>
+<td>가능(기능 제한)</td>
+<td>무료 플랜으로 이 워크북의 대부분 실습 가능</td>
+</tr>
+<tr>
+<td>Gemini</td>
+<td>가능(기능 제한)</td>
+<td>구글 계정만 있으면 바로 사용</td>
+</tr>
+<tr>
+<td>Claude</td>
+<td>가능(기본 대화) / 스킬은 유료 플랜 필요</td>
+<td>6차시는 프로젝트 지침으로 무료 대체 가능</td>
+</tr>
+<tr>
+<td>Midjourney</td>
+<td>유료 구독 필요</td>
+<td>학과 실습실 공용 계정 여부 확인</td>
+</tr>
+<tr>
+<td>Photoshop</td>
+<td>유료(또는 교육용 라이선스)</td>
+<td>학과 실습실 라이선스 활용</td>
+</tr>
+<tr>
+<td>Firecrawl</td>
+<td>무료 크레딧 제공</td>
+<td>웹 플레이그라운드로 체험 가능</td>
+</tr>
+<tr>
+<td>Google Pomelli</td>
+<td>무료 베타</td>
+<td>2026년 3월 기준 170여개국, 무료·무제한 생성</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>버전·정책 확인 안내</h2>
+<p>이 부록에 명시된 버전 정보(Midjourney v8.1, Claude 플랜 요구사항, Google Pomelli 이용 가능 국가 등)는 2026년 8월 기준입니다. AI 도구는 업데이트가 매우 빠르므로, 실제 사용 직전 각 공식 채널에서 최신 버전·정책을 재확인하세요.</p>
+<hr />
+<p><em>서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북 부록</em></p>
+</div>

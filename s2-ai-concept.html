@@ -1,0 +1,398 @@
+<title>2차시. AI 기획 & 브랜드 컨셉 설계</title>
+<style>
+:root {
+  --paper: #f6f0ea;
+  --paper-raised: #fffbf6;
+  --ink: #211a16;
+  --ink-soft: #5e5148;
+  --ink-faint: #93816f;
+  --rule: #ddccbf;
+  --accent: #b5502e;
+  --accent-soft: #b5502e1a;
+  --accent-2: #3d4a7a;
+  --accent-2-soft: #3d4a7a1a;
+  --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+  --sans: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+  --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+  --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+    --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+    --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+  }
+}
+@page {
+  size: A4;
+  margin: 22mm 16mm 20mm;
+}
+@media print {
+  :root {
+    --paper: #f6f0ea !important; --paper-raised: #fffbf6 !important; --ink: #211a16 !important;
+    --ink-soft: #5e5148 !important; --ink-faint: #93816f !important; --rule: #ddccbf !important;
+    --accent: #b5502e !important; --accent-soft: #b5502e1a !important;
+    --accent-2: #3d4a7a !important; --accent-2-soft: #3d4a7a1a !important;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.68; }
+.page { max-width: 780px; margin: 0 auto; padding: 4.5em 2em 6em; }
+.doc-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-bottom: .8em; margin-bottom: .4em;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--ink-faint);
+  text-transform: uppercase;
+}
+.doc-head .accent { color: var(--accent); }
+h1 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 800; letter-spacing: -0.01em; margin: .5em 0 .1em; text-wrap: balance; }
+.subtitle { color: var(--ink-soft); font-size: 15px; margin: 0 0 2.4em; }
+h2 {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.005em;
+  margin: 2.2em 0 .5em; padding-top: 1.3em; border-top: 1px solid var(--rule);
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 { font-size: 16.5px; font-weight: 700; margin: 1.5em 0 .4em; color: var(--ink); }
+p { margin: .6em 0; }
+strong { font-weight: 700; }
+hr { border: none; border-top: 1px solid var(--rule); margin: 2.2em 0; }
+a { color: var(--accent); }
+pre.prompt {
+  font-family: var(--mono); font-size: 13.5px; background: var(--ink); color: var(--paper);
+  padding: 1em 1.2em; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+  margin: .8em 0; border-left: 3px solid var(--accent); overflow-x: auto;
+}
+pre.prompt code { background: none; color: inherit; padding: 0; font-size: inherit; font-family: inherit; }
+:not(pre) > code {
+  font-family: var(--mono); background: var(--accent-soft); color: var(--accent);
+  padding: .1em .35em; font-size: .88em; border-radius: 2px;
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 1em 0; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: .55em .8em .55em 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+td.chk { color: var(--accent); font-size: 16px; text-align: center; width: 3em; }
+ol.steps { counter-reset: step; list-style: none; margin: .8em 0; padding: 0; }
+ol.steps li {
+  counter-increment: step; display: grid; grid-template-columns: 1.8em 1fr; gap: .6em;
+  padding: .5em 0; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 15px;
+}
+ol.steps li::before {
+  content: counter(step, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: 13px;
+}
+ol.steps li:last-child { border-bottom: none; }
+ul.checklist { list-style: none; margin: .8em 0; padding: 0; }
+ul.checklist li {
+  padding: .5em 0; border-bottom: 1px solid var(--rule);
+  display: flex; gap: .7em; font-size: 15px; align-items: baseline;
+}
+ul.checklist li::before { content: "☐"; color: var(--accent); flex-shrink: 0; }
+ul.checklist li:last-child { border-bottom: none; }
+ul:not(.checklist) { padding-left: 1.3em; margin: .8em 0; }
+ul:not(.checklist) li { margin: .35em 0; font-size: 15px; }
+ul:not(.checklist) li::marker { color: var(--accent); }
+blockquote {
+  margin: 1em 0; padding: .85em 1.1em; background: var(--accent-soft); border-left: 3px solid var(--accent);
+  font-size: 14.5px; color: var(--ink-soft);
+}
+blockquote p { margin: 0; }
+.roadmap-hint { font-family: var(--mono); font-size: 11px; color: var(--accent-2); }
+.footer-note {
+  margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); text-align: center;
+}
+@media print { .page { padding: 1.5em 0 3em; } }
+</style>
+<div class="page">
+  <div class="doc-head"><span class="accent">PROOF · WORKBOOK</span><span>PACKAGE DESIGN PORTFOLIO WORKBOOK · 2차시</span></div>
+  <h1>2차시. AI 기획 & 브랜드 컨셉 설계</h1>
+  <p class="subtitle">서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북<br>난이도: <strong>초급</strong> · 사용 도구: <strong>ChatGPT, Gemini</strong> (계정만 있으면 바로 시작 가능)</p>
+<h2>전체 지도에서 지금 위치</h2>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>난이도</th>
+<th>제목</th>
+<th>오늘 만드는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>초급</td>
+<td>오리엔테이션 &amp; 실무 프로세스 이해</td>
+<td>완료</td>
+</tr>
+<tr>
+<td><strong>2 (오늘)</strong></td>
+<td>초급</td>
+<td>AI 기획 &amp; 브랜드 컨셉 설계</td>
+<td>브랜드 컨셉 기획서, 카피 초안</td>
+</tr>
+<tr>
+<td>3</td>
+<td>초급</td>
+<td>미드저니 기초 — 무드보드 만들기</td>
+<td>다음 차시</td>
+</tr>
+<tr>
+<td>4~10</td>
+<td>중급~고급</td>
+<td>비주얼·인쇄·자동화·확장·완성</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>오늘의 목표 산출물</h2>
+<ul class="checklist">
+<li><span>타겟 브랜드 컨셉 3가지 방향 중 1개 확정</span></li>
+<li><span>브랜드 스토리 1문단 + 핵심 키워드 3개</span></li>
+<li><span>타겟 고객 페르소나 1장</span></li>
+<li><span>2026 패키지디자인 트렌드 중 나의 컨셉에 반영할 요소 2개 이상 체크</span></li>
+<li><span>패키지 카피 초안 3개</span></li>
+</ul>
+<hr />
+<h2>핵심 기능 상세 설명 — ChatGPT·Gemini를 "기획 파트너"로 쓰는 법</h2>
+<p>실무에서 ChatGPT·Gemini는 이미지를 그려주는 도구가 아니라 <strong>리서치·기획·카피 초안을 빠르게 뽑아내는 파트너</strong>로 쓰입니다. 패키지디자인 실무에서 이 둘을 가장 많이 쓰는 상황은 다음 3가지입니다.</p>
+<table>
+<thead>
+<tr>
+<th>실무 상황</th>
+<th>활용법</th>
+<th>이 워크북에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>브랜드 톤·타겟 고객 분석</td>
+<td>브랜드명·업종을 주고 톤앤매너·타겟을 표로 정리시킴</td>
+<td>실습 1</td>
+</tr>
+<tr>
+<td>컨셉 방향 다각화</td>
+<td>"3가지 방향으로 제안해줘"처럼 <strong>복수안</strong>을 요청해 비교</td>
+<td>실습 2</td>
+</tr>
+<tr>
+<td>카피·문구 초안</td>
+<td>완성된 컨셉을 바탕으로 라벨 카피·상세페이지 문구 초안 생성</td>
+<td>실습 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>ChatGPT와 Gemini, 뭐가 다른가요?</strong> 이 워크북의 모든 프롬프트는 둘 다에서 동작합니다. 굳이 나누면 Gemini는 최신 웹 정보·이미지 이해에, ChatGPT는 대화형으로 아이디어를 여러 번 다듬는 데 강점이 있다는 평이 많지만 실무에서는 손에 익은 쪽 하나를 계속 쓰는 것이 더 중요합니다. 이 워크북은 이후 6차시에서 Claude를 별도로 다루므로, 지금은 ChatGPT·Gemini 위주로 진행합니다.</p>
+<blockquote>
+<p><strong>실무 원칙</strong>: AI가 만든 컨셉을 그대로 쓰지 않습니다. AI는 "여러 방향을 빠르게 뽑아 비교하는 도구"이고, 최종 선택과 다듬기는 반드시 본인이 합니다. 이 원칙은 채용 면접에서 "AI를 어떻게 활용했는가"라는 질문에 답하는 핵심 근거가 됩니다.</p>
+</blockquote>
+<hr />
+<h2>실습 1. 타겟 브랜드 톤·타겟 고객 분석</h2>
+<p>1차시에서 정한 타겟 후보 3곳 중 1곳을 오늘 메인으로 확정합니다.</p>
+<p><strong>ChatGPT/Gemini에게 물어보기</strong></p>
+<pre class="prompt"><code>나는 패키지디자인 포트폴리오를 준비하는 디자인 교육생이야.
+[브랜드/기업명 또는 &quot;20대 여성 타겟 비건 스킨케어 브랜드&quot; 같은 가상 브랜드 설명]을
+타겟으로 패키지디자인 포트폴리오를 만들려고 해.
+아래 항목을 조사해서 표로 정리해줘.
+1. 이 브랜드(또는 유사 업종)의 핵심 타겟 고객층
+2. 브랜드 톤앤매너(색감, 무드, 언어 톤)
+3. 이 업종에서 최근 주목받는 패키지 트렌드
+4. 제품군(스킨케어/음료/식품 등)에 따라 흔히 쓰이는 패키지 형태 3가지
+</code></pre>
+<p><strong>나의 결과 정리</strong></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>나의 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>타겟 브랜드/업종</td>
+<td></td>
+</tr>
+<tr>
+<td>핵심 타겟 고객층</td>
+<td></td>
+</tr>
+<tr>
+<td>브랜드 톤앤매너</td>
+<td></td>
+</tr>
+<tr>
+<td>참고할 패키지 형태 3가지</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>막혔다면</strong>: 실제 브랜드 정보를 AI가 부정확하게 답할 수 있습니다(비공개 정보, 최신 소식 미반영 등). 이럴 땐 브랜드 공식 SNS·홈페이지를 5분만 직접 둘러보고 표를 본인이 보정하세요. 7차시에서 배울 Firecrawl을 쓰면 이 과정을 자동화할 수 있지만, 지금은 손으로 확인하는 감각을 먼저 익힙니다.</p>
+</blockquote>
+<hr />
+<h2>실습 2. 컨셉 3방향 제안받고 1개 선택하기</h2>
+<p><strong>ChatGPT/Gemini에게 물어보기</strong></p>
+<pre class="prompt"><code>[실습1에서 정리한 타겟 고객·톤앤매너]를 가진 브랜드의 패키지디자인 컨셉을
+3가지 방향으로 제안해줘. 각 방향마다 다음을 포함해줘.
+1. 컨셉 이름(한 줄로 기억하기 쉽게)
+2. 브랜드 스토리 한 문단
+3. 핵심 키워드 3개
+4. 예상 소재(예: 생분해성 종이, 리필형 유리, 크래프트지)
+</code></pre>
+<p><strong>3방향 비교표</strong></p>
+<table>
+<thead>
+<tr>
+<th>방향</th>
+<th>컨셉 이름</th>
+<th>핵심 키워드 3개</th>
+<th>예상 소재</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>B</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>C</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>나의 최종 선택</strong>: 방향 ( A / B / C ) — 선택 이유: <strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong><strong><em>_</em></strong>____</p>
+<ul class="checklist">
+<li><span>3방향이 서로 확실히 다른 느낌인가 (비슷한 컨셉 3개는 비교 의미가 없습니다)</span></li>
+<li><span>선택 이유를 "예뻐서"가 아니라 타겟 고객·트렌드 근거로 설명할 수 있는가</span></li>
+</ul>
+<hr />
+<h2>실습 3. 2026 패키지디자인 트렌드 반영 체크</h2>
+<p>아래는 2026년 기준 주목받는 패키지디자인 트렌드입니다. 내 컨셉에 최소 2개 이상 반영해봅니다.</p>
+<table>
+<thead>
+<tr>
+<th>트렌드</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>본질·신뢰 중심 디자인</td>
+<td>브랜드의 역사·문화를 재해석해 신뢰감을 주는 디자인</td>
+</tr>
+<tr>
+<td>장소 기반 서사</td>
+<td>지역성·환경적 맥락을 강화하는 로컬리티 스토리텔링</td>
+</tr>
+<tr>
+<td>순환형 설계</td>
+<td>리필 구조, 생분해성 소재, 업사이클 자원 활용</td>
+</tr>
+<tr>
+<td>인터랙티브 패키징</td>
+<td>QR·AR 연계로 패키지가 디지털 경험까지 확장</td>
+</tr>
+<tr>
+<td>AI 컬러 팔레트 활용</td>
+<td>AI로 브랜드·타겟에 맞는 컬러를 분석·제안받아 팔레트 확정</td>
+</tr>
+</tbody>
+</table>
+<p><strong>내 컨셉에 반영할 트렌드 2개 이상</strong></p>
+<pre class="prompt"><code>1. ______________________________________________
+   → 내 패키지에 어떻게 반영할지: ______________________________________________
+2. ______________________________________________
+   → 내 패키지에 어떻게 반영할지: ______________________________________________
+</code></pre>
+<ul class="checklist">
+<li><span>트렌드를 억지로 끼워 넣지 않고, 실습2 컨셉과 자연스럽게 연결했는가</span></li>
+</ul>
+<hr />
+<h2>실습 4. 패키지 카피 초안 작성</h2>
+<p><strong>ChatGPT/Gemini에게 물어보기</strong></p>
+<pre class="prompt"><code>위에서 확정한 패키지디자인 컨셉의 라벨/패키지 카피를 3개 제안해줘.
+브랜드 톤은 [실습1의 톤앤매너]를 따르고, 과장된 광고 문구보다는
+담백하고 구체적인 설명 위주로 써줘. 각 카피는 15자 내외로 짧게.
+</code></pre>
+<p><strong>나의 결과</strong></p>
+<pre class="prompt"><code>패키지 카피 3개:
+1. ______________________________________________
+2. ______________________________________________
+3. ______________________________________________
+</code></pre>
+<hr />
+<h2>AI 프롬프트 로그 업데이트</h2>
+<p>1차시에서 만든 로그 시트에 오늘 사용한 프롬프트를 추가하세요.</p>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>도구</th>
+<th>사용 목적</th>
+<th>프롬프트 요약</th>
+<th>사람이 한 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2차시</td>
+<td>ChatGPT/Gemini</td>
+<td>타겟 브랜드 분석</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2차시</td>
+<td>ChatGPT/Gemini</td>
+<td>컨셉 3방향 제안</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2차시</td>
+<td>ChatGPT/Gemini</td>
+<td>카피 초안</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>자주 하는 실수</h2>
+<ul>
+<li><strong>컨셉을 너무 늦게 확정한다</strong>: 3방향 모두 마음에 들어도 오늘 반드시 1개를 선택하세요. 3~4차시 미드저니 실습이 이 선택을 전제로 진행됩니다.</li>
+<li><strong>AI 답변을 그대로 복사한다</strong>: 카피·스토리는 AI 초안을 본인 말투로 다시 쓰는 과정이 반드시 필요합니다. 면접에서 "왜 이 문구를 썼나요"라는 질문에 답할 수 있어야 합니다.</li>
+<li><strong>트렌드를 형식적으로만 채운다</strong>: 실습3 체크는 "그냥 넣어본 것"이 아니라 4차시 비주얼, 5차시 소재 선택까지 이어져야 합니다.</li>
+</ul>
+<hr />
+<h2>막혔을 때 자주 하는 질문</h2>
+<p><strong>Q. 3방향이 다 별로예요.</strong>
+A. "다른 방향으로 3개 더 제안해줘"라고 이어서 요청하세요. 첫 결과에 만족할 필요는 없습니다.</p>
+<p><strong>Q. 가상 브랜드로 진행 중인데 이래도 괜찮나요?</strong>
+A. 네. 실무 면접에서도 가상 브랜드 프로젝트는 흔히 인정되는 포트폴리오 형식입니다. 다만 "왜 이 타겟을 골랐는가"를 설명할 수 있을 만큼 구체적으로 설정하세요.</p>
+<hr />
+<h2>2차시 제출 체크리스트</h2>
+<ul class="checklist">
+<li><span>타겟 브랜드 톤·타겟 고객 분석표</span></li>
+<li><span>컨셉 3방향 비교표 + 최종 선택 1개</span></li>
+<li><span>트렌드 반영 요소 2개 이상</span></li>
+<li><span>패키지 카피 초안 3개</span></li>
+<li><span>AI 프롬프트 로그 시트 2차시 분량 기록</span></li>
+</ul>
+<hr />
+<p><strong>다음: 3차시. 미드저니 기초 — 무드보드 만들기</strong> — 오늘 확정한 컨셉 키워드·소재·톤앤매너를 그대로 들고 넘어가세요. 미드저니 프롬프트의 재료가 됩니다.</p>
+<hr />
+<p><em>서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북 2차시</em></p>
+</div>

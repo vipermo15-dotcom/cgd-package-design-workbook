@@ -1,0 +1,417 @@
+<title>4차시. 미드저니 심화 — 패키지 비주얼 에셋</title>
+<style>
+:root {
+  --paper: #f6f0ea;
+  --paper-raised: #fffbf6;
+  --ink: #211a16;
+  --ink-soft: #5e5148;
+  --ink-faint: #93816f;
+  --rule: #ddccbf;
+  --accent: #b5502e;
+  --accent-soft: #b5502e1a;
+  --accent-2: #3d4a7a;
+  --accent-2-soft: #3d4a7a1a;
+  --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+  --sans: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+  --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+  --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+    --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+    --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+  }
+}
+@page {
+  size: A4;
+  margin: 22mm 16mm 20mm;
+}
+@media print {
+  :root {
+    --paper: #f6f0ea !important; --paper-raised: #fffbf6 !important; --ink: #211a16 !important;
+    --ink-soft: #5e5148 !important; --ink-faint: #93816f !important; --rule: #ddccbf !important;
+    --accent: #b5502e !important; --accent-soft: #b5502e1a !important;
+    --accent-2: #3d4a7a !important; --accent-2-soft: #3d4a7a1a !important;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.68; }
+.page { max-width: 780px; margin: 0 auto; padding: 4.5em 2em 6em; }
+.doc-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-bottom: .8em; margin-bottom: .4em;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--ink-faint);
+  text-transform: uppercase;
+}
+.doc-head .accent { color: var(--accent); }
+h1 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 800; letter-spacing: -0.01em; margin: .5em 0 .1em; text-wrap: balance; }
+.subtitle { color: var(--ink-soft); font-size: 15px; margin: 0 0 2.4em; }
+h2 {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.005em;
+  margin: 2.2em 0 .5em; padding-top: 1.3em; border-top: 1px solid var(--rule);
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 { font-size: 16.5px; font-weight: 700; margin: 1.5em 0 .4em; color: var(--ink); }
+p { margin: .6em 0; }
+strong { font-weight: 700; }
+hr { border: none; border-top: 1px solid var(--rule); margin: 2.2em 0; }
+a { color: var(--accent); }
+pre.prompt {
+  font-family: var(--mono); font-size: 13.5px; background: var(--ink); color: var(--paper);
+  padding: 1em 1.2em; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+  margin: .8em 0; border-left: 3px solid var(--accent); overflow-x: auto;
+}
+pre.prompt code { background: none; color: inherit; padding: 0; font-size: inherit; font-family: inherit; }
+:not(pre) > code {
+  font-family: var(--mono); background: var(--accent-soft); color: var(--accent);
+  padding: .1em .35em; font-size: .88em; border-radius: 2px;
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 1em 0; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: .55em .8em .55em 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+td.chk { color: var(--accent); font-size: 16px; text-align: center; width: 3em; }
+ol.steps { counter-reset: step; list-style: none; margin: .8em 0; padding: 0; }
+ol.steps li {
+  counter-increment: step; display: grid; grid-template-columns: 1.8em 1fr; gap: .6em;
+  padding: .5em 0; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 15px;
+}
+ol.steps li::before {
+  content: counter(step, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: 13px;
+}
+ol.steps li:last-child { border-bottom: none; }
+ul.checklist { list-style: none; margin: .8em 0; padding: 0; }
+ul.checklist li {
+  padding: .5em 0; border-bottom: 1px solid var(--rule);
+  display: flex; gap: .7em; font-size: 15px; align-items: baseline;
+}
+ul.checklist li::before { content: "☐"; color: var(--accent); flex-shrink: 0; }
+ul.checklist li:last-child { border-bottom: none; }
+ul:not(.checklist) { padding-left: 1.3em; margin: .8em 0; }
+ul:not(.checklist) li { margin: .35em 0; font-size: 15px; }
+ul:not(.checklist) li::marker { color: var(--accent); }
+blockquote {
+  margin: 1em 0; padding: .85em 1.1em; background: var(--accent-soft); border-left: 3px solid var(--accent);
+  font-size: 14.5px; color: var(--ink-soft);
+}
+blockquote p { margin: 0; }
+.roadmap-hint { font-family: var(--mono); font-size: 11px; color: var(--accent-2); }
+.footer-note {
+  margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); text-align: center;
+}
+@media print { .page { padding: 1.5em 0 3em; } }
+</style>
+<div class="page">
+  <div class="doc-head"><span class="accent">PROOF · WORKBOOK</span><span>PACKAGE DESIGN PORTFOLIO WORKBOOK · 4차시</span></div>
+  <h1>4차시. 미드저니 심화 — 패키지 비주얼 에셋</h1>
+  <p class="subtitle">서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북<br>난이도: <strong>중급</strong> · 사용 도구: <strong>Midjourney</strong> (기준 버전 v8.1)</p>
+<h2>전체 지도에서 지금 위치</h2>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>난이도</th>
+<th>제목</th>
+<th>오늘 만드는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1~3</td>
+<td>초급</td>
+<td>오리엔테이션, AI 기획, 무드보드</td>
+<td>완료</td>
+</tr>
+<tr>
+<td><strong>4 (오늘)</strong></td>
+<td>중급</td>
+<td>미드저니 심화 — 패키지 비주얼 에셋</td>
+<td>형태별 패키지 비주얼 4종</td>
+</tr>
+<tr>
+<td>5</td>
+<td>중급</td>
+<td>포토샵 인쇄 실무 마감</td>
+<td>다음 차시</td>
+</tr>
+<tr>
+<td>6~10</td>
+<td>중급~고급</td>
+<td>자동화·확장·완성</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>오늘의 목표 산출물</h2>
+<ul class="checklist">
+<li><span><code>--sref</code>로 스타일 일관성 유지한 패키지 비주얼 4장</span></li>
+<li><span>패키지 형태 2종 이상(튜브/파우치/박스/유리병 중) 비교 생성</span></li>
+<li><span>라벨 그래픽 소스 이미지 2장</span></li>
+<li><span>최종 선정 4종 + 선정 이유</span></li>
+</ul>
+<hr />
+<h2>핵심 기능 상세 설명 — 실무형 심화 파라미터</h2>
+<p>3차시가 "탐색"이었다면 오늘은 "일관성 있는 시리즈"를 만드는 단계입니다. 실무에서는 한 브랜드의 패키지 여러 종(예: 클렌저·토너·크림 3종 라인업)이 같은 톤을 유지해야 하는데, 이때 아래 파라미터를 씁니다.</p>
+<table>
+<thead>
+<tr>
+<th>파라미터</th>
+<th>기능</th>
+<th>실무 활용 상황</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--sref [이미지 URL] --sw [1~1000]</code></td>
+<td>지정한 이미지의 스타일을 참조 — 스타일 일관성 유지</td>
+<td>같은 브랜드 여러 제품 라인업을 통일된 톤으로 제작할 때</td>
+</tr>
+<tr>
+<td><code>--oref [이미지 URL] --ow [1~1000]</code></td>
+<td>지정한 이미지의 오브젝트(형태) 자체를 참조</td>
+<td>이미 정한 패키지 형태를 유지하며 라벨·색만 바꿀 때</td>
+</tr>
+<tr>
+<td><code>--raw</code></td>
+<td>AI 특유의 과장된 채도·대비를 줄이고 사실적인 톤으로</td>
+<td>인쇄 목업처럼 실물에 가까운 결과가 필요할 때</td>
+</tr>
+<tr>
+<td><code>--cw [0~100]</code></td>
+<td>캐릭터/오브젝트 참조 시 얼굴·형태 중 어디에 가중치를 둘지</td>
+<td>로고·마스코트가 있는 패키지에서 세부 조정</td>
+</tr>
+</tbody>
+</table>
+<p><strong>--sref 사용법 3단계</strong>
+1. 3차시에서 Upscale한 무드보드 이미지 URL을 복사합니다 (이미지 우클릭 → 링크 복사, 또는 웹에서 이미지 클릭 후 URL 확인).
+2. 새 프롬프트 맨 끝에 <code>--sref [복사한 URL] --sw 80</code>을 추가합니다.
+3. 주제(제품 형태)만 바꿔가며 2~3장을 더 생성해 톤이 유지되는지 확인합니다.</p>
+<h3>패키지 형태별 프롬프트 치트시트</h3>
+<p>형태를 바꿀 때마다 프롬프트를 새로 고민하지 않도록, 자주 쓰이는 4가지 형태의 핵심 키워드를 정리했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>형태</th>
+<th>핵심 영문 키워드</th>
+<th>잘 어울리는 업종</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>튜브(tube)</td>
+<td><code>squeeze tube, matte cap, slim silhouette</code></td>
+<td>스킨케어, 클렌저</td>
+</tr>
+<tr>
+<td>파우치(pouch)</td>
+<td><code>stand-up pouch, resealable zipper, soft texture</code></td>
+<td>리필 제품, 스낵</td>
+</tr>
+<tr>
+<td>박스(box)</td>
+<td><code>rigid box, magnetic closure, embossed logo</code></td>
+<td>선물세트, 화장품 세트</td>
+</tr>
+<tr>
+<td>유리병(glass bottle)</td>
+<td><code>frosted glass bottle, dropper cap, minimal label</code></td>
+<td>세럼, 오일, 향수</td>
+</tr>
+</tbody>
+</table>
+<ul class="checklist">
+<li><span>내 제품군에 맞는 형태를 위 표에서 확인하고 실습1 프롬프트에 반영했는가</span></li>
+</ul>
+<hr />
+<h2>실습 1. 패키지 형태별 비주얼 생성</h2>
+<p><strong>목표</strong>: 같은 컨셉으로 2가지 이상 패키지 형태를 비교 생성해 5차시에서 다룰 형태를 결정</p>
+<p><strong>참고 프롬프트 (튜브형)</strong></p>
+<pre class="prompt"><code>minimalist skincare tube packaging mockup, matte pastel finish,
+kraft paper accent cap, studio product shot on soft shadow,
+--ar 1:1 --raw --v 8.1
+</code></pre>
+<p><strong>참고 프롬프트 (파우치형, --sref 적용 예시)</strong></p>
+<pre class="prompt"><code>eco-friendly refill pouch packaging mockup, same brand identity,
+frosted texture, minimal label space
+--sref [3차시 무드보드 이미지 URL] --sw 80 --ar 1:1 --raw --v 8.1
+</code></pre>
+<p><strong>나의 프롬프트로 바꿔보기</strong></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>참고 값</th>
+<th>나의 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>형태 1</td>
+<td>tube</td>
+<td></td>
+</tr>
+<tr>
+<td>형태 2</td>
+<td>pouch</td>
+<td></td>
+</tr>
+<tr>
+<td>공통 스타일 재료(색·소재)</td>
+<td>matte pastel, kraft paper</td>
+<td></td>
+</tr>
+<tr>
+<td>sref 참조 이미지</td>
+<td>3차시 무드보드 URL</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre class="prompt"><code>완성 프롬프트 1(형태1):
+______________________________________________
+완성 프롬프트 2(형태2, --sref 포함):
+______________________________________________
+</code></pre>
+<ul class="checklist">
+<li><span>두 형태의 톤이 같은 브랜드처럼 느껴지는가 (--sref 효과 확인)</span></li>
+<li><span>5차시에서 실제로 마감할 형태 1개를 오늘 결정했는가</span></li>
+</ul>
+<blockquote>
+<p><strong>막혔다면</strong>: <code>--sref</code>를 넣어도 스타일이 크게 안 바뀐 것처럼 보인다면 <code>--sw</code> 값을 낮춰보세요(예: 40). 너무 높으면 원본과 똑같아지고, 너무 낮으면 효과가 거의 없습니다. 60~100 사이에서 조정하며 감을 잡는 것이 정상입니다.</p>
+</blockquote>
+<hr />
+<h2>실습 2. 라벨 그래픽 소스 만들기</h2>
+<p><strong>목표</strong>: 5차시 포토샵 합성에 쓸 라벨 그래픽(일러스트·패턴) 소스 확보 — 실제 완성 라벨이 아니라 "소스 재료"입니다.</p>
+<p><strong>참고 프롬프트</strong></p>
+<pre class="prompt"><code>botanical line art pattern for skincare label design, minimal single-line
+illustration, transparent-friendly composition, soft ink tone --ar 1:1 --v 8.1
+</code></pre>
+<p><strong>나의 프롬프트로 바꿔보기</strong></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>참고 값</th>
+<th>나의 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>일러스트 소재</td>
+<td>botanical line art</td>
+<td></td>
+</tr>
+<tr>
+<td>스타일</td>
+<td>minimal single-line</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<pre class="prompt"><code>완성 프롬프트:
+______________________________________________
+</code></pre>
+<ul class="checklist">
+<li><span>배경이 단순해 5차시에 오려내기(누끼) 작업이 쉬운가</span></li>
+<li><span>브랜드 컬러와 톤이 맞는가</span></li>
+</ul>
+<hr />
+<h2>실습 3. 최종 4종 선정</h2>
+<table>
+<thead>
+<tr>
+<th>순번</th>
+<th>종류</th>
+<th>파일명</th>
+<th>선정 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>형태 비주얼 A</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>형태 비주얼 B</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>라벨 소스 A</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>라벨 소스 B</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>AI 프롬프트 로그 업데이트</h2>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>도구</th>
+<th>사용 목적</th>
+<th>프롬프트 요약(파라미터 포함)</th>
+<th>사람이 한 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4차시</td>
+<td>Midjourney</td>
+<td>패키지 형태 비주얼</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4차시</td>
+<td>Midjourney</td>
+<td>라벨 그래픽 소스</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>자주 하는 실수</h2>
+<ul>
+<li><strong>--sref 참조 이미지를 매번 바꾼다</strong>: 시리즈 일관성이 목적이므로 같은 참조 이미지를 계속 써야 합니다.</li>
+<li><strong>형태를 3개 이상 계속 실험한다</strong>: 오늘 목표는 "탐색"이 아니라 "결정"입니다. 2종 비교 후 5차시에 넘길 1종을 반드시 확정하세요.</li>
+<li><strong>라벨 소스에 텍스트를 요청한다</strong>: 미드저니는 실제 문구를 정확히 그리지 못합니다. 텍스트는 항상 5차시 포토샵에서 얹습니다.</li>
+</ul>
+<hr />
+<h2>막혔을 때 자주 하는 질문</h2>
+<p><strong>Q. --sref와 --oref를 같이 쓸 수 있나요?</strong>
+A. 네, 함께 쓸 수 있습니다. 스타일(색·질감)은 --sref로, 형태(오브젝트 자체)는 --oref로 나눠서 각각 참조하면 더 정교한 통제가 가능합니다.</p>
+<p><strong>Q. v8.1 이후 새 버전이 나왔을 수도 있나요?</strong>
+A. 미드저니 버전은 자주 업데이트됩니다. 실습 전 discord 공지나 midjourney.com에서 최신 버전을 확인하고, 이 문서의 <code>--v 8.1</code>을 최신 버전으로 바꿔 쓰세요.</p>
+<hr />
+<h2>4차시 제출 체크리스트</h2>
+<ul class="checklist">
+<li><span>완성 프롬프트 2개(형태별 비주얼) + --sref 적용 확인</span></li>
+<li><span>라벨 그래픽 소스 2장</span></li>
+<li><span>최종 4종 선정 + 선정 이유</span></li>
+<li><span>5차시에서 마감할 패키지 형태 1개 확정</span></li>
+<li><span>AI 프롬프트 로그 시트 4차시 분량 기록</span></li>
+</ul>
+<hr />
+<p><strong>다음: 5차시. 포토샵 인쇄 실무 마감</strong> — 오늘 확정한 패키지 형태와 라벨 소스를 실제 인쇄 가능한 데이터로 만듭니다.</p>
+<hr />
+<p><em>서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북 4차시</em></p>
+</div>

@@ -1,0 +1,347 @@
+<title>5차시. 포토샵 인쇄 실무 마감</title>
+<style>
+:root {
+  --paper: #f6f0ea;
+  --paper-raised: #fffbf6;
+  --ink: #211a16;
+  --ink-soft: #5e5148;
+  --ink-faint: #93816f;
+  --rule: #ddccbf;
+  --accent: #b5502e;
+  --accent-soft: #b5502e1a;
+  --accent-2: #3d4a7a;
+  --accent-2-soft: #3d4a7a1a;
+  --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+  --sans: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+  --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+  --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+    --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+    --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+  }
+}
+@page {
+  size: A4;
+  margin: 22mm 16mm 20mm;
+}
+@media print {
+  :root {
+    --paper: #f6f0ea !important; --paper-raised: #fffbf6 !important; --ink: #211a16 !important;
+    --ink-soft: #5e5148 !important; --ink-faint: #93816f !important; --rule: #ddccbf !important;
+    --accent: #b5502e !important; --accent-soft: #b5502e1a !important;
+    --accent-2: #3d4a7a !important; --accent-2-soft: #3d4a7a1a !important;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.68; }
+.page { max-width: 780px; margin: 0 auto; padding: 4.5em 2em 6em; }
+.doc-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-bottom: .8em; margin-bottom: .4em;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--ink-faint);
+  text-transform: uppercase;
+}
+.doc-head .accent { color: var(--accent); }
+h1 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 800; letter-spacing: -0.01em; margin: .5em 0 .1em; text-wrap: balance; }
+.subtitle { color: var(--ink-soft); font-size: 15px; margin: 0 0 2.4em; }
+h2 {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.005em;
+  margin: 2.2em 0 .5em; padding-top: 1.3em; border-top: 1px solid var(--rule);
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 { font-size: 16.5px; font-weight: 700; margin: 1.5em 0 .4em; color: var(--ink); }
+p { margin: .6em 0; }
+strong { font-weight: 700; }
+hr { border: none; border-top: 1px solid var(--rule); margin: 2.2em 0; }
+a { color: var(--accent); }
+pre.prompt {
+  font-family: var(--mono); font-size: 13.5px; background: var(--ink); color: var(--paper);
+  padding: 1em 1.2em; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+  margin: .8em 0; border-left: 3px solid var(--accent); overflow-x: auto;
+}
+pre.prompt code { background: none; color: inherit; padding: 0; font-size: inherit; font-family: inherit; }
+:not(pre) > code {
+  font-family: var(--mono); background: var(--accent-soft); color: var(--accent);
+  padding: .1em .35em; font-size: .88em; border-radius: 2px;
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 1em 0; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: .55em .8em .55em 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+td.chk { color: var(--accent); font-size: 16px; text-align: center; width: 3em; }
+ol.steps { counter-reset: step; list-style: none; margin: .8em 0; padding: 0; }
+ol.steps li {
+  counter-increment: step; display: grid; grid-template-columns: 1.8em 1fr; gap: .6em;
+  padding: .5em 0; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 15px;
+}
+ol.steps li::before {
+  content: counter(step, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: 13px;
+}
+ol.steps li:last-child { border-bottom: none; }
+ul.checklist { list-style: none; margin: .8em 0; padding: 0; }
+ul.checklist li {
+  padding: .5em 0; border-bottom: 1px solid var(--rule);
+  display: flex; gap: .7em; font-size: 15px; align-items: baseline;
+}
+ul.checklist li::before { content: "☐"; color: var(--accent); flex-shrink: 0; }
+ul.checklist li:last-child { border-bottom: none; }
+ul:not(.checklist) { padding-left: 1.3em; margin: .8em 0; }
+ul:not(.checklist) li { margin: .35em 0; font-size: 15px; }
+ul:not(.checklist) li::marker { color: var(--accent); }
+blockquote {
+  margin: 1em 0; padding: .85em 1.1em; background: var(--accent-soft); border-left: 3px solid var(--accent);
+  font-size: 14.5px; color: var(--ink-soft);
+}
+blockquote p { margin: 0; }
+.roadmap-hint { font-family: var(--mono); font-size: 11px; color: var(--accent-2); }
+.footer-note {
+  margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); text-align: center;
+}
+@media print { .page { padding: 1.5em 0 3em; } }
+</style>
+<div class="page">
+  <div class="doc-head"><span class="accent">PROOF · WORKBOOK</span><span>PACKAGE DESIGN PORTFOLIO WORKBOOK · 5차시</span></div>
+  <h1>5차시. 포토샵 인쇄 실무 마감</h1>
+  <p class="subtitle">서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북<br>난이도: <strong>중급</strong> · 사용 도구: <strong>Photoshop</strong></p>
+<h2>전체 지도에서 지금 위치</h2>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>난이도</th>
+<th>제목</th>
+<th>오늘 만드는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1~4</td>
+<td>초급~중급</td>
+<td>오리엔테이션~미드저니 심화</td>
+<td>완료</td>
+</tr>
+<tr>
+<td><strong>5 (오늘)</strong></td>
+<td>중급</td>
+<td>포토샵 인쇄 실무 마감</td>
+<td>전개도, 목업 합성, 인쇄용 데이터</td>
+</tr>
+<tr>
+<td>6</td>
+<td>중급</td>
+<td>클로드 &amp; 에이전트 스킬 자동화</td>
+<td>다음 차시</td>
+</tr>
+<tr>
+<td>7~10</td>
+<td>중급~고급</td>
+<td>자동화·확장·완성</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>오늘의 목표 산출물</h2>
+<ul class="checklist">
+<li><span>전개도(다이라인)에 그래픽 배치 완료본</span></li>
+<li><span>스마트오브젝트로 합성한 3D 목업 이미지 2~3종</span></li>
+<li><span>CMYK 색공간 변환 + 도련(Bleed) 설정 완료</span></li>
+<li><span>컨셉보드 + 디자인 보고서 1장</span></li>
+</ul>
+<hr />
+<h2>핵심 기능 상세 설명 — 실무 인쇄 마감 4단계</h2>
+<p>패키지디자인 채용공고에서 공통으로 요구하는 역량이 바로 이 "인쇄 마감"입니다. AI 도구는 컨셉과 비주얼까지는 만들어주지만, 실제로 인쇄되는 데이터로 바꾸는 것은 사람의 몫입니다. 아래 4단계가 실무 표준입니다.</p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>실무 용어</th>
+<th>핵심 작업</th>
+<th>왜 중요한가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 전개도(다이라인) 배치</td>
+<td>Die-line</td>
+<td>패키지를 평면으로 펼친 도면 위에 그래픽 배치</td>
+<td>인쇄소가 실제로 재단·접지하는 기준선</td>
+</tr>
+<tr>
+<td>2. 스마트오브젝트 합성</td>
+<td>Smart Object Mockup</td>
+<td>평면 그래픽을 3D 목업 틀에 워핑해 합성</td>
+<td>클라이언트·면접관이 실물처럼 확인</td>
+</tr>
+<tr>
+<td>3. CMYK 변환</td>
+<td>Color Mode</td>
+<td>RGB(화면용)를 CMYK(인쇄용)로 변환</td>
+<td>RGB로 인쇄하면 색이 예상과 다르게 나옴</td>
+</tr>
+<tr>
+<td>4. 도련(Bleed) 설정</td>
+<td>Bleed</td>
+<td>재단선 바깥 3mm 여백 확보</td>
+<td>재단 오차로 흰 여백이 남는 것을 방지</td>
+</tr>
+</tbody>
+</table>
+<p><strong>전개도(다이라인)란?</strong> 패키지를 조립 전 평평하게 펼쳤을 때의 도면입니다. 튜브형은 원통을 펼친 사각형, 박스형은 여러 면이 이어진 십자형 도면이 됩니다. 무료 다이라인 템플릿은 패키지 형태별로 검색해 받을 수 있습니다(예: "tube packaging dieline template", "box packaging dieline template").</p>
+<p><strong>스마트오브젝트란?</strong> 포토샵에서 이미지를 별도 레이어로 감싸 원본을 유지한 채 왜곡·색보정을 적용하는 기능입니다. 목업 PSD 파일(온라인에서 무료/유료로 배포)의 스마트오브젝트 레이어를 더블클릭 → 내 그래픽을 붙여넣기 → 저장하면 3D 틀에 자동으로 워핑되어 합성됩니다.</p>
+<hr />
+<h2>실습 1. 전개도에 그래픽 배치</h2>
+<p><strong>목표</strong>: 4차시에서 확정한 패키지 형태에 맞는 다이라인 템플릿을 구해 그래픽을 배치</p>
+<ol class="steps">
+<li><span>"[형태명] dieline template"로 검색해 무료 템플릿을 1개 내려받습니다.</span></li>
+<li><span>포토샵에서 템플릿을 열고, 재단선(빨강)·접지선(파랑)·안전선(초록) 각각의 의미를 확인합니다.</span></li>
+<li><span>4차시 라벨 소스와 2차시 카피를 배치합니다. 텍스트는 안전선 안쪽에만 배치합니다.</span></li>
+</ol>
+<p><strong>나의 작업 기록</strong></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>나의 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사용한 다이라인 템플릿(출처)</td>
+<td></td>
+</tr>
+<tr>
+<td>배치한 라벨 소스 파일명</td>
+<td></td>
+</tr>
+<tr>
+<td>배치한 카피 문구</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul class="checklist">
+<li><span>텍스트·중요 그래픽이 안전선 안쪽에 있는가</span></li>
+<li><span>재단선 밖으로 배경 그래픽이 3mm 이상 나가 있는가 (도련 확보 여부, 실습3에서 다시 확인)</span></li>
+</ul>
+<blockquote>
+<p><strong>막혔다면</strong>: 다이라인 템플릿을 못 찾겠다면 형태를 단순화하세요(예: 파우치 대신 사각 라벨이 있는 병 형태). 완벽한 산업 표준 도면보다, 재단선·접지선 개념을 이해하고 적용한 흔적이 더 중요합니다.</p>
+</blockquote>
+<hr />
+<h2>실습 2. 스마트오브젝트로 3D 목업 합성</h2>
+<p><strong>목표</strong>: 실습1의 평면 그래픽을 실물처럼 보이는 목업 이미지로 변환</p>
+<ol class="steps">
+<li><span>"[형태명] mockup smart object psd"로 목업 PSD 파일을 검색해 받습니다.</span></li>
+<li><span>레이어 패널에서 스마트오브젝트 레이어(보통 "Your Design Here" 등으로 표시)를 더블클릭합니다.</span></li>
+<li><span>새 창이 열리면 실습1 결과물을 붙여넣고 저장(Ctrl+S / Cmd+S)합니다.</span></li>
+<li><span>원본 파일로 돌아오면 자동으로 3D 형태에 워핑되어 합성됩니다.</span></li>
+<li><span>조명·그림자 레이어(있다면)를 켜서 사실감을 높입니다.</span></li>
+</ol>
+<p><strong>나의 작업 기록</strong></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>나의 값</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>사용한 목업 PSD(출처)</td>
+<td></td>
+</tr>
+<tr>
+<td>합성한 결과 파일명 2~3개</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul class="checklist">
+<li><span>그래픽이 목업 형태에 부자연스럽게 늘어나지 않았는가</span></li>
+<li><span>최소 2~3종의 목업(정면, 측면, 또는 여러 형태)을 완성했는가</span></li>
+</ul>
+<hr />
+<h2>실습 3. CMYK 변환 &amp; 도련 설정</h2>
+<p><strong>목표</strong>: 실습1 인쇄용 파일을 실제 인쇄 가능한 데이터로 마감</p>
+<ol class="steps">
+<li><span>실습1 파일에서 <code>이미지 &gt; 모드 &gt; CMYK 색상</code>을 선택합니다.</span></li>
+<li><span>변환 후 색감 차이를 확인합니다 — 채도가 낮아지는 것이 정상입니다. 지나치게 탁해 보이는 색은 <code>이미지 &gt; 조정</code>으로 미세 보정합니다.</span></li>
+<li><span><code>이미지 &gt; 캔버스 크기</code>에서 재단선 기준 상하좌우 3mm씩 추가해 도련을 확보합니다. 배경 그래픽을 그 여백까지 확장합니다.</span></li>
+<li><span>PDF로 저장할 때 <code>인쇄 품질(고해상도)</code> 프리셋을 사용합니다.</span></li>
+</ol>
+<ul class="checklist">
+<li><span>CMYK 변환 후 색상을 확인·보정했는가</span></li>
+<li><span>도련 3mm가 확보되었는가 (배경이 재단선 바로 안쪽에서 끊기지 않는가)</span></li>
+<li><span>인쇄용 PDF로 저장 완료</span></li>
+</ul>
+<hr />
+<h2>실습 4. 컨셉보드 + 디자인 보고서 작성</h2>
+<p>실무에서는 시안을 팀장·클라이언트에게 공유할 때 이미지만 던지지 않고, 왜 이렇게 만들었는지 설명하는 문서를 함께 냅니다. 포트폴리오에서도 이 문서가 있으면 "실무를 이해하는 지원자"로 평가받습니다.</p>
+<p><strong>컨셉보드 + 디자인 보고서 1장 (아래 항목을 정리)</strong></p>
+<pre class="prompt"><code>1. 브랜드/컨셉명: ______________________________________________
+2. 타겟 고객: ______________________________________________
+3. 컨셉 방향 선정 이유(2차시 근거): ______________________________________________
+4. 반영한 2026 트렌드 요소: ______________________________________________
+5. 사용 소재·색상 및 선정 이유: ______________________________________________
+6. 인쇄 마감 시 고려한 사항(도련·CMYK 등): ______________________________________________
+</code></pre>
+<ul class="checklist">
+<li><span>위 6개 항목을 모두 채웠는가</span></li>
+<li><span>AI가 제안한 내용과 본인이 직접 결정한 내용을 구분해 서술했는가</span></li>
+</ul>
+<hr />
+<h2>AI 프롬프트 로그 업데이트</h2>
+<p>포토샵은 AI 프롬프트 도구가 아니지만, 로그 시트에 "사람이 직접 마감한 작업"으로 기록해두면 9차시 <code>.ai-log</code> 작성 시 그대로 활용할 수 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>도구</th>
+<th>작업 내용</th>
+<th>AI 활용 여부</th>
+<th>사람이 한 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5차시</td>
+<td>Photoshop</td>
+<td>전개도 배치, 목업 합성, 인쇄 마감</td>
+<td>미사용(직접 작업)</td>
+<td>전 과정 직접 진행</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>자주 하는 실수</h2>
+<ul>
+<li><strong>RGB 상태로 인쇄용 PDF를 저장한다</strong>: 반드시 CMYK 변환 후 저장하세요.</li>
+<li><strong>도련 없이 배경을 재단선에 딱 맞춘다</strong>: 재단 오차로 흰 테두리가 남습니다. 항상 3mm 이상 여유를 둡니다.</li>
+<li><strong>목업만 만들고 전개도(인쇄용 원본)를 따로 보관하지 않는다</strong>: 실무 제출물은 목업(보여주기용)과 전개도(실제 인쇄용) 둘 다 필요합니다.</li>
+</ul>
+<hr />
+<h2>막혔을 때 자주 하는 질문</h2>
+<p><strong>Q. 목업 PSD를 못 구했어요.</strong>
+A. 포토샵의 <code>3D</code> 메뉴 또는 변형 도구(왜곡)로 간단한 실린더·박스 형태를 직접 만들어도 됩니다. 완벽한 목업보다 "인쇄 마감 개념을 이해했다"는 것을 보여주는 것이 더 중요합니다.</p>
+<p><strong>Q. CMYK로 바꾸니 색이 이상해요.</strong>
+A. 정상입니다. 화면(RGB)이 인쇄(CMYK)보다 표현 가능한 색 범위가 넓어서 채도가 낮아 보입니다. 실무자들도 이 차이를 감안해 보정합니다.</p>
+<hr />
+<h2>5차시 제출 체크리스트</h2>
+<ul class="checklist">
+<li><span>전개도 배치 완료본 (인쇄용 원본)</span></li>
+<li><span>3D 목업 이미지 2~3종</span></li>
+<li><span>CMYK 변환 + 도련 설정 완료된 인쇄용 PDF</span></li>
+<li><span>컨셉보드 + 디자인 보고서 1장</span></li>
+<li><span>AI 프롬프트 로그 시트 5차시 분량 기록</span></li>
+</ul>
+<hr />
+<p><strong>다음: 6차시. 클로드 &amp; 에이전트 스킬 자동화</strong> — 지금까지 손으로 해온 리서치·기획 작업 일부를 Claude의 스킬 기능으로 자동화하는 법을 배웁니다.</p>
+<hr />
+<p><em>서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북 5차시</em></p>
+</div>

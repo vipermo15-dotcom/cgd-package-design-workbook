@@ -1,0 +1,420 @@
+<title>8차시. 구글 포멜리 — 브랜드 확장 & 상세페이지</title>
+<style>
+:root {
+  --paper: #f6f0ea;
+  --paper-raised: #fffbf6;
+  --ink: #211a16;
+  --ink-soft: #5e5148;
+  --ink-faint: #93816f;
+  --rule: #ddccbf;
+  --accent: #b5502e;
+  --accent-soft: #b5502e1a;
+  --accent-2: #3d4a7a;
+  --accent-2-soft: #3d4a7a1a;
+  --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+  --sans: -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+}
+:root[data-theme="dark"] {
+  --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+  --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+  --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #18140f; --paper-raised: #221c16; --ink: #f2e9e0; --ink-soft: #c2ab98;
+    --ink-faint: #8a7360; --rule: #3d3226; --accent: #e07a52; --accent-soft: #e07a5226;
+    --accent-2: #7b89c2; --accent-2-soft: #7b89c222;
+  }
+}
+@page {
+  size: A4;
+  margin: 22mm 16mm 20mm;
+}
+@media print {
+  :root {
+    --paper: #f6f0ea !important; --paper-raised: #fffbf6 !important; --ink: #211a16 !important;
+    --ink-soft: #5e5148 !important; --ink-faint: #93816f !important; --rule: #ddccbf !important;
+    --accent: #b5502e !important; --accent-soft: #b5502e1a !important;
+    --accent-2: #3d4a7a !important; --accent-2-soft: #3d4a7a1a !important;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.68; }
+.page { max-width: 780px; margin: 0 auto; padding: 4.5em 2em 6em; }
+.doc-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px solid var(--rule); padding-bottom: .8em; margin-bottom: .4em;
+  font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--ink-faint);
+  text-transform: uppercase;
+}
+.doc-head .accent { color: var(--accent); }
+h1 { font-size: clamp(28px, 3.8vw, 40px); font-weight: 800; letter-spacing: -0.01em; margin: .5em 0 .1em; text-wrap: balance; }
+.subtitle { color: var(--ink-soft); font-size: 15px; margin: 0 0 2.4em; }
+h2 {
+  font-size: 22px; font-weight: 800; letter-spacing: -0.005em;
+  margin: 2.2em 0 .5em; padding-top: 1.3em; border-top: 1px solid var(--rule);
+}
+h2:first-of-type { border-top: none; padding-top: 0; }
+h3 { font-size: 16.5px; font-weight: 700; margin: 1.5em 0 .4em; color: var(--ink); }
+p { margin: .6em 0; }
+strong { font-weight: 700; }
+hr { border: none; border-top: 1px solid var(--rule); margin: 2.2em 0; }
+a { color: var(--accent); }
+pre.prompt {
+  font-family: var(--mono); font-size: 13.5px; background: var(--ink); color: var(--paper);
+  padding: 1em 1.2em; line-height: 1.6; white-space: pre-wrap; word-break: break-word;
+  margin: .8em 0; border-left: 3px solid var(--accent); overflow-x: auto;
+}
+pre.prompt code { background: none; color: inherit; padding: 0; font-size: inherit; font-family: inherit; }
+:not(pre) > code {
+  font-family: var(--mono); background: var(--accent-soft); color: var(--accent);
+  padding: .1em .35em; font-size: .88em; border-radius: 2px;
+}
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 1em 0; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: .55em .8em .55em 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); font-weight: 500; }
+td.chk { color: var(--accent); font-size: 16px; text-align: center; width: 3em; }
+ol.steps { counter-reset: step; list-style: none; margin: .8em 0; padding: 0; }
+ol.steps li {
+  counter-increment: step; display: grid; grid-template-columns: 1.8em 1fr; gap: .6em;
+  padding: .5em 0; border-bottom: 1px solid var(--rule); align-items: baseline; font-size: 15px;
+}
+ol.steps li::before {
+  content: counter(step, decimal-leading-zero); font-family: var(--mono); color: var(--accent); font-size: 13px;
+}
+ol.steps li:last-child { border-bottom: none; }
+ul.checklist { list-style: none; margin: .8em 0; padding: 0; }
+ul.checklist li {
+  padding: .5em 0; border-bottom: 1px solid var(--rule);
+  display: flex; gap: .7em; font-size: 15px; align-items: baseline;
+}
+ul.checklist li::before { content: "☐"; color: var(--accent); flex-shrink: 0; }
+ul.checklist li:last-child { border-bottom: none; }
+ul:not(.checklist) { padding-left: 1.3em; margin: .8em 0; }
+ul:not(.checklist) li { margin: .35em 0; font-size: 15px; }
+ul:not(.checklist) li::marker { color: var(--accent); }
+blockquote {
+  margin: 1em 0; padding: .85em 1.1em; background: var(--accent-soft); border-left: 3px solid var(--accent);
+  font-size: 14.5px; color: var(--ink-soft);
+}
+blockquote p { margin: 0; }
+.roadmap-hint { font-family: var(--mono); font-size: 11px; color: var(--accent-2); }
+.footer-note {
+  margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); text-align: center;
+}
+@media print { .page { padding: 1.5em 0 3em; } }
+</style>
+<div class="page">
+  <div class="doc-head"><span class="accent">PROOF · WORKBOOK</span><span>PACKAGE DESIGN PORTFOLIO WORKBOOK · 8차시</span></div>
+  <h1>8차시. 구글 포멜리 — 브랜드 확장 & 상세페이지</h1>
+  <p class="subtitle">서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북<br>난이도: <strong>고급</strong> · 사용 도구: <strong>Google Pomelli</strong> (pomelli.google, 무료 베타)</p>
+<h2>전체 지도에서 지금 위치</h2>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>난이도</th>
+<th>제목</th>
+<th>오늘 만드는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1~7</td>
+<td>초급~중급</td>
+<td>오리엔테이션~파이어크롤 자동화</td>
+<td>완료</td>
+</tr>
+<tr>
+<td><strong>8 (오늘)</strong></td>
+<td>고급</td>
+<td>구글 포멜리 — 브랜드 확장 &amp; 상세페이지</td>
+<td>상세페이지 초안, SNS 캠페인 세트</td>
+</tr>
+<tr>
+<td>9</td>
+<td>고급</td>
+<td>포트폴리오 랜딩페이지 구축 &amp; 기업 맞춤화</td>
+<td>다음 차시</td>
+</tr>
+<tr>
+<td>10</td>
+<td>고급</td>
+<td>최종 점검 &amp; 제출</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>오늘의 목표 산출물</h2>
+<ul class="checklist">
+<li><span>Business DNA(브랜드 프로필) 생성 완료</span></li>
+<li><span>SNS 캠페인 소재 3종 이상</span></li>
+<li><span>실무형 상세페이지 구성안(섹션별 초안) 1식</span></li>
+<li><span>상세페이지 벤치마크 체크리스트 통과</span></li>
+</ul>
+<hr />
+<h2>핵심 기능 상세 설명 — Business DNA와 브랜드 일관성 확장</h2>
+<p>Google Pomelli는 2025년 10월 Google Labs·DeepMind가 공개한 무료 AI 마케팅 도구입니다. 지금까지 8개 도구 중 유일하게 <strong>"브랜드 전체를 하나의 프로필로 학습해 여러 산출물에 일관되게 적용"</strong>하는 도구입니다.</p>
+<table>
+<thead>
+<tr>
+<th>단계</th>
+<th>기능</th>
+<th>실무 의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Business DNA 생성</td>
+<td>웹사이트 URL을 스캔해 톤앤보이스·컬러 팔레트·이미지 스타일·폰트·핵심 메시지를 하나의 프로필로 추출</td>
+<td>브랜드 가이드를 매번 새로 설명할 필요 없이 자동 반영</td>
+</tr>
+<tr>
+<td>2. 캠페인 아이디어 제안</td>
+<td>Business DNA를 기반으로 캠페인 방향을 제안하거나, 직접 프롬프트 입력</td>
+<td>마케팅팀이 브랜드에 맞는 캠페인을 빠르게 기획할 때</td>
+</tr>
+<tr>
+<td>3. 산출물 생성</td>
+<td>캠페인 소재, SNS 에셋, 제품 사진, 웹사이트, 브랜드북, 애니메이션까지 생성</td>
+<td>하나의 브랜드 DNA로 여러 채널 산출물을 동시에 확장</td>
+</tr>
+</tbody>
+</table>
+<p><strong>왜 지금(8차시) 배우나요?</strong> Pomelli는 "이미 확립된 브랜드"를 입력으로 받아 확장하는 도구입니다. 1~7차시에서 컨셉·비주얼·인쇄 데이터·리서치를 모두 갖췄기 때문에, 이제야 비로소 Business DNA로 학습시킬 재료가 충분해졌습니다.</p>
+<hr />
+<h2>실습 1. Business DNA 생성</h2>
+<p><strong>목표</strong>: 나의 브랜드 정보를 Pomelli에 학습시켜 이후 산출물의 일관성 기반 마련</p>
+<p><strong>URL이 있는 경우</strong> (이전 모듈에서 만든 학생 랜딩페이지가 있다면):
+1. pomelli.google에 접속해 본인의 랜딩페이지 URL을 입력합니다.
+2. Business DNA가 생성되면 톤앤보이스·컬러·이미지 스타일 결과를 확인합니다.</p>
+<p><strong>URL이 아직 없는 경우</strong> (9차시에서 랜딩페이지를 처음 만드는 경우):
+1. 7차시에서 조사한 경쟁사 중 톤이 가장 비슷한 브랜드의 홈페이지 URL로 먼저 Business DNA를 체험합니다.
+2. 9차시에서 나의 실제 랜딩페이지가 완성되면, 그 URL로 다시 생성해 최종본으로 교체합니다.</p>
+<p><strong>나의 Business DNA 결과 정리</strong></p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>Pomelli가 추출한 값</th>
+<th>나의 컨셉과 일치하는가(O/X)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>톤앤보이스</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>컬러 팔레트</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>이미지 스타일</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>핵심 메시지</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul class="checklist">
+<li><span>불일치 항목이 있다면 그 이유를 분석했는가 (홈페이지가 아직 부족해서인지, 컨셉 자체를 재검토할 부분인지)</span></li>
+</ul>
+<blockquote>
+<p><strong>막혔다면</strong>: Pomelli는 스캔 시점의 웹사이트 완성도에 크게 의존합니다. 랜딩페이지가 아직 허술하다면 결과도 부정확할 수 있습니다. 지금은 "이런 방식으로 브랜드를 자동 학습시킬 수 있다"는 개념을 익히는 것으로 충분하며, 9차시 이후 완성도가 올라가면 다시 시도하세요.</p>
+</blockquote>
+<hr />
+<h2>실습 2. SNS 캠페인 소재 생성</h2>
+<p><strong>목표</strong>: Business DNA 기반으로 브랜드 톤이 일관된 SNS 소재 확보</p>
+<ol class="steps">
+<li><span>Pomelli의 캠페인 제안 기능에서 추천 아이디어를 확인하거나, 직접 프롬프트를 입력합니다.</span></li>
+</ol>
+<pre class="prompt"><code>[패키지 제품명]의 리뉴얼 출시를 알리는 SNS 캠페인 소재를
+Business DNA 톤에 맞춰 3종 만들어줘. 정사각형 피드 이미지 위주로.
+</code></pre>
+<ol start="2">
+<li>생성된 소재 3종 이상을 저장합니다.</li>
+</ol>
+<p><strong>나의 결과</strong></p>
+<table>
+<thead>
+<tr>
+<th>순번</th>
+<th>소재 유형</th>
+<th>선정 이유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul class="checklist">
+<li><span>3~4차시 미드저니 결과물과 톤이 크게 어긋나지 않는가 (어긋난다면 어느 쪽을 기준으로 통일할지 결정)</span></li>
+</ul>
+<h3>SNS 캠페인 소재 유형별 활용 가이드</h3>
+<p>포트폴리오에 어떤 소재를 넣을지 고민된다면 아래 표를 참고하세요.</p>
+<table>
+<thead>
+<tr>
+<th>소재 유형</th>
+<th>어떤 채널에 쓰나</th>
+<th>포트폴리오에 담을 때 강조할 점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정사각 피드 이미지</td>
+<td>인스타그램 피드</td>
+<td>브랜드 톤 일관성</td>
+</tr>
+<tr>
+<td>스토리·릴스용 세로 이미지</td>
+<td>인스타그램/틱톡 스토리</td>
+<td>짧은 시간 안에 전달되는 임팩트</td>
+</tr>
+<tr>
+<td>제품 단독 컷</td>
+<td>커머스 상세페이지 썸네일</td>
+<td>소재·질감이 잘 보이는 각도</td>
+</tr>
+<tr>
+<td>라이프스타일 컷</td>
+<td>브랜드 무드 소개</td>
+<td>실제 사용 맥락과 타겟 고객 반영</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>실습 3. 상세페이지 구성안 작성</h2>
+<p><strong>목표</strong>: 1차시에서 배운 "패키지+상세페이지 동시 대응" 실무 감각을 실제 산출물로 완성</p>
+<p>실무 상세페이지는 대체로 아래 구조를 따릅니다. 7차시에서 조사한 경쟁사 상세페이지 사례를 참고해 나의 구성안을 채웁니다.</p>
+<table>
+<thead>
+<tr>
+<th>섹션</th>
+<th>목적</th>
+<th>나의 구성안</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>후킹 카피</td>
+<td>3초 안에 시선을 붙잡는 한 줄</td>
+<td></td>
+</tr>
+<tr>
+<td>문제 제기</td>
+<td>타겟 고객이 겪는 불편·니즈</td>
+<td></td>
+</tr>
+<tr>
+<td>제품 특징</td>
+<td>패키지·소재·디자인 차별점</td>
+<td></td>
+</tr>
+<tr>
+<td>사용 시나리오</td>
+<td>실제 사용 장면(라이프스타일 이미지)</td>
+<td></td>
+</tr>
+<tr>
+<td>소재·트렌드 강조</td>
+<td>2차시에서 반영한 트렌드 요소(예: 생분해성)</td>
+<td></td>
+</tr>
+<tr>
+<td>신뢰 요소</td>
+<td>인증·후기·제작 과정 투명 공개</td>
+<td></td>
+</tr>
+<tr>
+<td>CTA(행동 유도)</td>
+<td>구매/문의로 연결하는 마지막 문구</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul class="checklist">
+<li><span>후킹 카피가 2차시 카피 초안과 연결되는가</span></li>
+<li><span>Pomelli가 생성한 SNS 소재와 상세페이지 이미지 톤이 통일되어 있는가</span></li>
+</ul>
+<blockquote>
+<p>Pomelli의 웹사이트/브랜드북 생성 기능을 활용하면 이 구성안의 초안 레이아웃을 자동으로 받아볼 수 있습니다. 다만 실제 배치·코드는 9차시에서 직접 완성합니다.</p>
+</blockquote>
+<hr />
+<h2>AI 프롬프트 로그 업데이트</h2>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>도구</th>
+<th>사용 목적</th>
+<th>프롬프트 요약</th>
+<th>사람이 한 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8차시</td>
+<td>Google Pomelli</td>
+<td>Business DNA 생성</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>8차시</td>
+<td>Google Pomelli</td>
+<td>SNS 캠페인 소재</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>자주 하는 실수</h2>
+<ul>
+<li><strong>Business DNA 결과를 검증 없이 그대로 쓴다</strong>: AI가 추출한 톤이 항상 정확한 것은 아닙니다. 실습1의 "일치하는가" 열을 반드시 체크하세요.</li>
+<li><strong>상세페이지를 이미지 나열로만 채운다</strong>: 7단계 구조(후킹→문제제기→특징→시나리오→트렌드→신뢰→CTA) 중 빠진 섹션이 없는지 확인하세요.</li>
+<li><strong>SNS 소재와 패키지 비주얼의 톤이 따로 논다</strong>: 8차시 이전 결과물과 비교하며 통일감을 점검하세요.</li>
+</ul>
+<hr />
+<h2>막혔을 때 자주 하는 질문</h2>
+<p><strong>Q. Pomelli 이용 가능 국가/조건이 궁금해요.</strong>
+A. 2026년 3월 기준 한국을 포함해 170여개국 이상에서 무료 베타로 이용 가능합니다. 이용 조건은 계속 업데이트되므로 pomelli.google 공식 안내를 실습 전 확인하세요.</p>
+<p><strong>Q. Pomelli로 만든 결과물을 포트폴리오에 그대로 써도 되나요?</strong>
+A. 초안·참고 자료로는 좋지만, 최종 제출물은 5차시 포토샵 마감, 9차시 직접 구축한 랜딩페이지처럼 본인이 직접 완성한 결과물이어야 합니다. AI 생성물과 본인 작업을 구분해 <code>.ai-log</code>에 기록하세요.</p>
+<hr />
+<h2>8차시 제출 체크리스트</h2>
+<ul class="checklist">
+<li><span>Business DNA 결과 및 일치 여부 분석</span></li>
+<li><span>SNS 캠페인 소재 3종 이상</span></li>
+<li><span>상세페이지 구성안(7단계) 완성</span></li>
+<li><span>AI 프롬프트 로그 시트 8차시 분량 기록</span></li>
+</ul>
+<hr />
+<p><strong>다음: 9차시. 포트폴리오 랜딩페이지 구축 &amp; 기업 맞춤화</strong> — 지금까지의 모든 결과물을 하나의 랜딩페이지로 통합하고, 희망 기업 맞춤 버전까지 만듭니다.</p>
+<hr />
+<p><em>서울시기술교육원 컴퓨터그래픽디자인과 · 패키지디자인 포트폴리오 완성 워크북 8차시</em></p>
+</div>
